@@ -9,7 +9,7 @@
   <meta property="og:title" content="GLOBANZER LLC — Donde aterriza la demanda, ahí vendes" />
   <meta property="og:description" content="La demanda que no aterriza autorizada se va al gris. GLOBANZER es esa puerta. MAP. Orlando." />
   <meta property="og:url" content="https://globanzer.com/es/" />
-  <meta property="og:image" content="https://globanzer.com/assets/globanzer-hero-alianza-16x9.png" />
+  <meta property="og:image" content="https://globanzer.com/assets/og-globanzer.jpg" />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#0a0c0f" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -18,20 +18,25 @@
   <link rel="alternate" hreflang="en" href="/" />
   <link rel="alternate" hreflang="es" href="/es/" />
   <link rel="icon" href="../assets/logo-mark.png" type="image/png" />
+  <link rel="apple-touch-icon" href="../assets/logo-mark-192.png" />
+  <link rel="preload" as="image" href="../assets/globanzer-hero-alianza-16x9.webp" fetchpriority="high" />
   <link rel="stylesheet" href="../styles.css" />
+  <script>document.documentElement.classList.add("js");</script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Organization","name":"GLOBANZER LLC","url":"https://globanzer.com","email":"Contact.us@globanzer.com","telephone":"+1-407-427-5870","address":{"@type":"PostalAddress","streetAddress":"111 N Orange Ave, Suite 800","addressLocality":"Orlando","addressRegion":"FL","postalCode":"32801","addressCountry":"US"}}
   </script>
 </head>
 <body>
   <a class="skip" href="#partners">Ir a marcas</a>
+  <div class="progress" aria-hidden="true"><i></i></div>
   <header class="nav">
     <a class="brand" href="#top">
       <img src="../assets/logo-mark.png" alt="Emblema portal GLOBANZER" width="36" height="36" />
       <span>GLOBANZER</span>
     </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links"><span class="nav-toggle-bar"></span><span class="sr">Menú</span></button>
     <div class="nav-right">
-      <nav class="nav-links">
+      <nav class="nav-links" id="nav-links">
         <a href="#stance">Postura</a>
         <a href="#partners">Marcas</a>
         <a href="#channel">Canal</a>
@@ -48,6 +53,7 @@
 
   <section class="hero" id="top">
     <div class="hero-veil"></div>
+    <div class="hero-glow" aria-hidden="true"></div>
     <div class="hero-inner">
       <p class="eyebrow">Orlando · Florida LLC · Comercializadora</p>
       <h1>Donde aterriza la demanda,<br />ahí vendes.</h1>
@@ -76,7 +82,7 @@
     <div class="frames">
       <article class="frame">
         <div class="frame-media" data-parallax>
-          <img class="frame-shot" src="../assets/globanzer-frame-door.png" alt="Una puerta de vidrio contemporánea, luz cálida en el umbral" width="1200" height="900" />
+          <img class="frame-shot" src="../assets/globanzer-frame-door.webp" alt="Una puerta de vidrio contemporánea, luz cálida en el umbral" width="1200" height="900" loading="lazy" decoding="async" />
         </div>
         <div class="frame-cap">
           <p class="num">01</p>
@@ -86,7 +92,7 @@
       </article>
       <article class="frame">
         <div class="frame-media" data-parallax>
-          <img class="frame-shot" src="../assets/globanzer-frame-paper.png" alt="Un escritorio real, papel y pluma a la lámpara" width="1200" height="900" />
+          <img class="frame-shot" src="../assets/globanzer-frame-paper.webp" alt="Un escritorio real, papel y pluma a la lámpara" width="1200" height="900" loading="lazy" decoding="async" />
         </div>
         <div class="frame-cap">
           <p class="num">02</p>
@@ -96,7 +102,7 @@
       </article>
       <article class="frame">
         <div class="frame-media" data-parallax>
-          <img class="frame-shot" src="../assets/globanzer-frame-line.png" alt="Una línea retail mixta, en orden" width="1200" height="900" />
+          <img class="frame-shot" src="../assets/globanzer-frame-line.webp" alt="Una línea retail mixta, en orden" width="1200" height="900" loading="lazy" decoding="async" />
         </div>
         <div class="frame-cap">
           <p class="num">03</p>
@@ -110,7 +116,7 @@
   <section class="chapter" id="partners">
     <figure class="chapter-bleed">
       <div class="chapter-shot" data-parallax>
-        <img src="../assets/globanzer-chapter-demand.png" alt="Un paquete en la puerta de una casa moderna" width="1920" height="1080" />
+        <img src="../assets/globanzer-chapter-demand.webp" alt="Un paquete en la puerta de una casa moderna" width="1920" height="1080" loading="lazy" decoding="async" />
       </div>
       <figcaption>
         <p class="eyebrow">Para dueños de marca</p>
@@ -128,15 +134,15 @@
     <div class="orbit" aria-hidden="true">
       <div class="orbit-rail"></div>
       <div class="orbit-ring">
-        <figure class="orbit-card" style="--i:0"><img src="../assets/globanzer-orbit-auto.png" alt="" width="900" height="1200" /></figure>
-        <figure class="orbit-card" style="--i:1"><img src="../assets/globanzer-orbit-tools.png" alt="" width="900" height="1200" /></figure>
-        <figure class="orbit-card" style="--i:2"><img src="../assets/globanzer-orbit-tech.png" alt="" width="900" height="1200" /></figure>
-        <figure class="orbit-card" style="--i:3"><img src="../assets/globanzer-orbit-pets.png" alt="" width="900" height="1200" /></figure>
-        <figure class="orbit-card" style="--i:4"><img src="../assets/globanzer-orbit-baby.png" alt="" width="900" height="1200" /></figure>
-        <figure class="orbit-card" style="--i:5"><img src="../assets/globanzer-orbit-care.png" alt="" width="900" height="1200" /></figure>
-        <figure class="orbit-card" style="--i:6"><img src="../assets/globanzer-orbit-beauty.png" alt="" width="900" height="1200" /></figure>
-        <figure class="orbit-card" style="--i:7"><img src="../assets/globanzer-orbit-sports.png" alt="" width="900" height="1200" /></figure>
-        <figure class="orbit-card" style="--i:8"><img src="../assets/globanzer-orbit-kitchen.png" alt="" width="900" height="1200" /></figure>
+        <figure class="orbit-card" style="--i:0"><img src="../assets/globanzer-orbit-auto.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" /></figure>
+        <figure class="orbit-card" style="--i:1"><img src="../assets/globanzer-orbit-tools.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" /></figure>
+        <figure class="orbit-card" style="--i:2"><img src="../assets/globanzer-orbit-tech.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" /></figure>
+        <figure class="orbit-card" style="--i:3"><img src="../assets/globanzer-orbit-pets.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" /></figure>
+        <figure class="orbit-card" style="--i:4"><img src="../assets/globanzer-orbit-baby.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" /></figure>
+        <figure class="orbit-card" style="--i:5"><img src="../assets/globanzer-orbit-care.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" /></figure>
+        <figure class="orbit-card" style="--i:6"><img src="../assets/globanzer-orbit-beauty.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" /></figure>
+        <figure class="orbit-card" style="--i:7"><img src="../assets/globanzer-orbit-sports.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" /></figure>
+        <figure class="orbit-card" style="--i:8"><img src="../assets/globanzer-orbit-kitchen.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" /></figure>
       </div>
     </div>
     <header class="section-head">
@@ -150,24 +156,24 @@
   <section class="film" aria-label="Adónde aterriza">
     <div class="marquee">
       <div class="marquee-track">
-        <img src="../assets/globanzer-orbit-auto.png" alt="" width="900" height="1200" />
-        <img src="../assets/globanzer-orbit-tools.png" alt="" width="900" height="1200" />
-        <img src="../assets/globanzer-orbit-tech.png" alt="" width="900" height="1200" />
-        <img src="../assets/globanzer-orbit-pets.png" alt="" width="900" height="1200" />
-        <img src="../assets/globanzer-orbit-baby.png" alt="" width="900" height="1200" />
-        <img src="../assets/globanzer-orbit-care.png" alt="" width="900" height="1200" />
-        <img src="../assets/globanzer-orbit-beauty.png" alt="" width="900" height="1200" />
-        <img src="../assets/globanzer-orbit-sports.png" alt="" width="900" height="1200" />
-        <img src="../assets/globanzer-orbit-kitchen.png" alt="" width="900" height="1200" />
-        <img src="../assets/globanzer-orbit-auto.png" alt="" width="900" height="1200" />
-        <img src="../assets/globanzer-orbit-tools.png" alt="" width="900" height="1200" />
-        <img src="../assets/globanzer-orbit-tech.png" alt="" width="900" height="1200" />
-        <img src="../assets/globanzer-orbit-pets.png" alt="" width="900" height="1200" />
-        <img src="../assets/globanzer-orbit-baby.png" alt="" width="900" height="1200" />
-        <img src="../assets/globanzer-orbit-care.png" alt="" width="900" height="1200" />
-        <img src="../assets/globanzer-orbit-beauty.png" alt="" width="900" height="1200" />
-        <img src="../assets/globanzer-orbit-sports.png" alt="" width="900" height="1200" />
-        <img src="../assets/globanzer-orbit-kitchen.png" alt="" width="900" height="1200" />
+        <img src="../assets/globanzer-orbit-auto.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" />
+        <img src="../assets/globanzer-orbit-tools.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" />
+        <img src="../assets/globanzer-orbit-tech.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" />
+        <img src="../assets/globanzer-orbit-pets.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" />
+        <img src="../assets/globanzer-orbit-baby.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" />
+        <img src="../assets/globanzer-orbit-care.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" />
+        <img src="../assets/globanzer-orbit-beauty.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" />
+        <img src="../assets/globanzer-orbit-sports.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" />
+        <img src="../assets/globanzer-orbit-kitchen.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" />
+        <img src="../assets/globanzer-orbit-auto.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" />
+        <img src="../assets/globanzer-orbit-tools.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" />
+        <img src="../assets/globanzer-orbit-tech.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" />
+        <img src="../assets/globanzer-orbit-pets.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" />
+        <img src="../assets/globanzer-orbit-baby.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" />
+        <img src="../assets/globanzer-orbit-care.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" />
+        <img src="../assets/globanzer-orbit-beauty.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" />
+        <img src="../assets/globanzer-orbit-sports.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" />
+        <img src="../assets/globanzer-orbit-kitchen.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" />
       </div>
     </div>
   </section>
@@ -181,7 +187,7 @@
     <div class="method-lay">
       <figure class="method-plate">
         <div class="method-shot" data-parallax>
-          <img src="../assets/globanzer-frame-paper.png" alt="Papel en un escritorio bajo la lámpara" width="1200" height="900" />
+          <img src="../assets/globanzer-frame-paper.webp" alt="Papel en un escritorio bajo la lámpara" width="1200" height="900" loading="lazy" decoding="async" />
         </div>
       </figure>
       <div class="steps-shell" data-steps></div>
@@ -223,7 +229,7 @@
 
   <figure class="band">
     <div class="band-shot" data-parallax>
-      <img src="../assets/globanzer-marquee-land.png" alt="La demanda aterrizando en la encimera" width="1200" height="900" />
+      <img src="../assets/globanzer-marquee-land.webp" alt="La demanda aterrizando en la encimera" width="1200" height="900" loading="lazy" decoding="async" />
     </div>
   </figure>
 
@@ -284,5 +290,6 @@
   <script src="../assets/channel.js"></script>
   <script src="../assets/method.js"></script>
   <script src="../assets/motion.js"></script>
+  <script src="../assets/enhance.js"></script>
 </body>
 </html>
