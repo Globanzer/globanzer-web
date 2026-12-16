@@ -40,8 +40,8 @@ h1 em,h2 em{font:italic 400 1.08em/.81 Instrument,Georgia,serif;letter-spacing:-
 .nav,.brand,.nav-right,.langs,.nav-links,.contact-link,.hero-actions,.gallery-control,.count,.btn,.btn-ghost,.ribbon,.ribbon>span,.foot-links,footer,footer strong{display:flex;align-items:center}
 .nav{position:fixed;inset:0 0 auto;z-index:50;height:var(--bar);padding:0 var(--edge);justify-content:space-between;color:white;background-color:#041b2670;border-bottom:1px solid #ffffff3b;transition:background-color .25s}
 .nav.solid,.nav.open{background:#061e29fa;border-color:#ffffff20}
-.brand,footer strong{gap:11px;font-weight:790;letter-spacing:.025em;line-height:1.12;font-size:clamp(20px,1.6vw,29px)}
-.mark{width:1.74em;height:1.74em;flex:none}
+.brand,footer strong{font-size:clamp(20px,1.6vw,29px)}
+.brand-logo{width:8.9em;height:auto;object-fit:contain;flex:none}
 .nav-right{gap:clamp(23px,2.5vw,54px)}
 .nav-links{position:absolute;left:49%;transform:translateX(-50%);gap:clamp(22px,2.4vw,50px)}
 .nav-links a,.contact-link,.langs,.btn,.btn-ghost,.foot-links{font-size:clamp(14px,1.06vw,17px);font-weight:550}
@@ -362,7 +362,7 @@ footer strong+p{margin-top:12px}
 }
 @media(max-width:740px){
   :root{--edge:6vw;--bar:69px}
-  .brand{font-size:17px;gap:7px}
+  .brand{font-size:clamp(15px,4.2vw,17px)}
   .nav-right{gap:16px}
   .langs{font-size:12px}
   .langs .ico{display:none}
