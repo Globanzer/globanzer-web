@@ -171,31 +171,54 @@
   </section>
 
   <section class="doors" id="doors">
-    <header class="section-head">
-      <p class="eyebrow">The shape of the argument</p>
-      <h2>Demand does not wait.</h2>
-      <p class="lede">Illustrative — no figures, no forecasts. Add or remove an authorized door and watch where the demand goes.</p>
-    </header>
-    <div class="doors-shell" data-doors></div>
-    <aside class="convert">
-      <p class="eyebrow">The objective</p>
-      <h3>Your articles in. The cube fills for you.</h3>
-      <div class="convert-labs" aria-hidden="true"><span>Line</span><span>Door</span><span>Your cube</span></div>
-      <div class="convert-stage" aria-hidden="true">
-        <svg viewBox="0 0 720 212" fill="none" stroke-width="3" stroke-linejoin="round" stroke="currentColor">
-          <path d="M108 108h500" opacity=".34" stroke-dasharray="7 10"/>
-          <g class="parcel">
-            <path d="m72 86 48-26 48 26v50l-48 26-48-26Z" fill="#ff652e" stroke="#ff652e"/>
-            <path d="m71 85 49 26 48-26m-48 26v52m-24-90 48 25"/>
-          </g>
-          <g class="portal"><path d="M305 164V51h110v113h-13V65h-84v99Z" fill="#faf7ef"/>
-            <path stroke="#ff652e" d="M337 110h46m-15-15 15 15-15 15"/></g>
-          <g class="cube"><path d="m536 76 64-35 64 35v67l-64 35-64-35Z" fill="#102e3a"/>
-            <path class="fill" fill="#ff652e" stroke="none" d="m540 83 60 32 60-32v58l-60 33-60-33Z"/>
-            <path d="m536 76 64 35 64-35m-64 35v67"/>
-          </g>
-        </svg>
-        <p class="convert-mark">Top sales</p>
+    <div class="docks" data-doors>
+      <header class="section-head">
+        <p class="eyebrow">The shape of the argument</p>
+        <h2>Demand <em>does not wait.</em></h2>
+        <p class="lede">Illustrative — no figures, no forecasts. Add or remove an authorized door and watch where the demand goes.</p>
+      </header>
+      <div class="doors-controls" role="group" aria-label="Authorized doors">
+        <button type="button" data-less aria-label="Remove a door" disabled><svg class="" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+        <span class="doors-readout" aria-live="polite">1 authorized door</span>
+        <button type="button" data-more aria-label="Add a door"><svg class="" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 12h14M12 5v14"/></svg></button>
+      </div>
+      <figure class="doors-model">
+        <div class="dock-stage">
+          <canvas role="img" aria-label="Authorized doors"></canvas>
+          <div class="dock-flat" aria-hidden="true"><div><i class="flat-door">01</i><i class="flat-door">02</i><i class="flat-door">03</i><i class="flat-door">04</i></div><div><i class="flat-parcel"></i><i class="flat-parcel"></i><i class="flat-parcel"></i><i class="flat-parcel"></i><i class="flat-parcel"></i><i class="flat-parcel"></i><i class="flat-parcel"></i><i class="flat-parcel"></i></div></div>
+        </div>
+        <figcaption class="doors-legend">
+          <span><svg class="" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m3 7 9-5 9 5v10l-9 5-9-5V7Zm0 0 9 5 9-5M12 12v10M7.5 4.5l9 5"/></svg>Demand for your brand</span>
+          <span><i></i>Your authorized roster · MAP holds here</span>
+          <span><i></i>Grey market</span>
+        </figcaption>
+      </figure>
+      <div class="doors-result" role="status" aria-atomic="true">
+        <span class="sr" data-route></span>
+        <p class="doors-caption" data-leak="Demand does not wait. What your authorized doors cannot receive does not disappear — it lands where you never approved." data-held="Nothing here promises volume. It is the shape of the argument: demand with an authorized place to land stays inside your wall.">Demand does not wait. What your authorized doors cannot receive does not disappear — it lands where you never approved.</p>
+      </div>
+    </div>
+    <aside class="convert" id="convert" data-line>
+      <div class="line-top">
+        <div>
+          <p class="eyebrow">The objective</p>
+          <h3>Your articles in. <em>The cube fills for you.</em></h3>
+        </div>
+        <button type="button" data-view aria-pressed="false"><svg class="" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m2 9 10-5 10 5-10 5-10-5Zm0 4 10 5 10-5M2 17l10 5 10-5"/></svg><span>Change view</span></button>
+      </div>
+      <div class="convert-stage">
+        <canvas role="img" aria-label="Packages cross a lit gate on a conveyor and stack inside a transparent cube."></canvas>
+        <div class="line-flat" aria-hidden="true"><svg class="" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m3 7 9-5 9 5v10l-9 5-9-5V7Zm0 0 9 5 9-5M12 12v10M7.5 4.5l9 5"/></svg> <svg class="" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h18l-6-6m6 6-6 6"/></svg> <svg class="" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 21V3h18v18M7 21V7h10v14"/></svg> <svg class="" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h18l-6-6m6 6-6 6"/></svg> <svg class="" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m3 7 9-5 9 5v10l-9 5-9-5V7Zm0 0 9 5 9-5M12 12v10M7.5 4.5l9 5"/></svg></div>
+      </div>
+      <div class="convert-labs">
+        <span>Line</span>
+        <span>Door</span>
+        <span>Your cube<b class="convert-mark">Top sales</b></span>
+      </div>
+      <div class="line-play">
+        <button type="button" data-play aria-label="Pause"><svg class="pause" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M9 5v14M15 5v14"/></svg><svg class="play" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M7 4l12 8-12 8Z"/></svg><svg class="" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 11a9 9 0 1 1 2.3 7M3 5v6h6"/></svg></button>
+        <input type="range" min="0" max="100" step="0.1" value="0" data-seek aria-label="Parcel journey"/>
+        <button type="button" data-replay aria-label="Restart animation" title="Restart animation"><svg class="" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 11a9 9 0 1 1 2.3 7M3 5v6h6"/></svg></button>
       </div>
     </aside>
   </section>
@@ -270,5 +293,6 @@
   <script src="assets/channel.js"></script>
   <script src="assets/method.js"></script>
   <script src="assets/enhance.js"></script>
+  <script src="assets/demand.js"></script>
 </body>
 </html>

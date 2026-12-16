@@ -86,17 +86,6 @@
     origin = null;
   }, {passive:true});
 
-  const illustration = document.querySelector(".convert");
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(entries => {
-      if (entries[0].isIntersecting) {
-        illustration.classList.add("visible");
-        observer.disconnect();
-      }
-    }, {threshold:0.3});
-    observer.observe(illustration);
-  } else illustration.classList.add("visible");
-
   const form = document.getElementById("inquire-form");
   const send = form.querySelector("button[type=submit]");
   const status = document.getElementById("inquire-status");
