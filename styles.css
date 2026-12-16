@@ -2,7 +2,7 @@
 @font-face{font-family:DM;src:url("assets/dmsans.woff2") format("woff2");font-weight:400 850;font-display:swap}
 @font-face{font-family:Instrument;src:url("assets/instrumentserif.woff2") format("woff2");font-style:italic;font-display:swap}
 :root{
-  --ink:#082531;--deep:#061e29;--paper:#faf9f5;--mist:#edf1ef;--muted:#4b6067;
+  --ink:#192A47;--deep:#122039;--paper:#faf9f5;--mist:#edf1ef;--muted:#4b6067;
   --line:#cdd6d5;--signal:#ff642e;--rust:#b6390c;
   --edge:max(6.15vw, (100vw - 1500px)/2);
   --space:clamp(70px,8vw,140px);--bar:clamp(76px,6.4vw,100px)
@@ -38,8 +38,8 @@ h1 em,h2 em{font:italic 400 1.08em/.81 Instrument,Georgia,serif;letter-spacing:-
 .progress{position:fixed;top:0;left:0;width:100%;z-index:60;pointer-events:none}
 .progress i{display:block;background:var(--signal);width:100%;height:2px;transform-origin:left;transform:scaleX(0)}
 .nav,.brand,.nav-right,.langs,.nav-links,.contact-link,.hero-actions,.gallery-control,.count,.btn,.btn-ghost,.ribbon,.ribbon>span,.foot-links,footer,footer strong{display:flex;align-items:center}
-.nav{position:fixed;inset:0 0 auto;z-index:50;height:var(--bar);padding:0 var(--edge);justify-content:space-between;color:white;background-color:#041b2670;border-bottom:1px solid #ffffff3b;transition:background-color .25s}
-.nav.solid,.nav.open{background:#061e29fa;border-color:#ffffff20}
+.nav{position:fixed;inset:0 0 auto;z-index:50;height:var(--bar);padding:0 var(--edge);justify-content:space-between;color:white;background-color:#101d3470;border-bottom:1px solid #ffffff3b;transition:background-color .25s}
+.nav.solid,.nav.open{background:#192A47fa;border-color:#ffffff20}
 .brand,footer strong{font-size:clamp(20px,1.6vw,29px)}
 .brand-logo{width:8.9em;height:auto;object-fit:contain;flex:none}
 .nav-right{gap:clamp(23px,2.5vw,54px)}

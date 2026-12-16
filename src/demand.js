@@ -96,8 +96,14 @@ function sign(p,x,y,z,w,h,label,ink='#ffffff'){
 }
 const sticker=mat(0xfffcf5,0,.7,{map:texture(384,256,c=>{
   c.fillStyle='#fcf9ec';c.fillRect(0,0,384,256);
-  c.fillStyle='#0b2430';c.fillRect(22,21,68,67);
-  c.fillStyle='#fff';c.font='bold 55px Arial';c.fillText('G',34,74);
+  c.save();
+  c.translate(22,21);
+  c.scale(.30,.30);
+  c.fillStyle='#192A47';
+  c.fill(new Path2D('M48 136V21.5L69.5 0H152L173.5 21.5V37.7H145V28.5H76.8V136Z M40 46.5H21.5L0 68V152L21.5 173.2H136V144.8H28.8V75H40Z M111 96.3H173.5V198.5L152 220H69.5L48 198.5V182H76.8V191.2H145V124.6H111Z'));
+  c.fillStyle='#D64A29';
+  c.fill(new Path2D('M86 46.5H200L221.5 68V75H86Z M182.3 96.3H221.5V152L200 173.2H182.3V144.8H193.2V124.6H182.3Z'));
+  c.restore();
   c.fillStyle='#0b2430';c.fillRect(110,22,239,15);c.fillRect(110,53,156,8);c.fillRect(110,73,184,8);
   for(let x=22;x<353;x+=4+(x%7))c.fillRect(x,111,1+x%5,116);
 })});
