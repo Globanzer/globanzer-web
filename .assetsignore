@@ -1,0 +1,12 @@
+# Keep deployment notes, source and local tooling outside the public Worker assets.
+/*.md
+/src/
+/.assetsignore
+/.gitignore
+/.gitattributes
+/.git/
+/.github/
+/.cursor/
+/.wrangler/
+/node_modules/
+/wrangler.*
