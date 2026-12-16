@@ -11,15 +11,14 @@
   <meta property="og:url" content="https://globanzer.com/es/" />
   <meta property="og:image" content="https://globanzer.com/assets/og-globanzer.jpg" />
   <meta property="og:type" content="website" />
-  <meta name="theme-color" content="#0a0c0f" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <meta name="theme-color" content="#082330" />
+  <link rel="preload" href="../assets/dmsans.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../assets/instrumentserif.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="alternate" hreflang="en" href="/" />
   <link rel="alternate" hreflang="es" href="/es/" />
-  <link rel="icon" href="../assets/logo-mark.png" type="image/png" />
-  <link rel="apple-touch-icon" href="../assets/logo-mark-192.png" />
-  <link rel="preload" as="image" href="../assets/globanzer-hero-alianza-16x9.webp" fetchpriority="high" />
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../assets/icon.png" />
+  <link rel="preload" as="image" href="../assets/ship.webp" fetchpriority="high" />
   <link rel="stylesheet" href="../styles.css" />
   <script>document.documentElement.classList.add("js");</script>
   <script type="application/ld+json">
@@ -31,7 +30,10 @@
   <div class="progress" aria-hidden="true"><i></i></div>
   <header class="nav">
     <a class="brand" href="#top">
-      <img src="../assets/logo-mark.png" alt="Emblema portal GLOBANZER" width="36" height="36" />
+      <svg class="mark" viewBox="0 0 48 48" aria-hidden="true" fill="none">
+        <path fill="#ff602d" d="M3 13 23.8 1l20.6 11.8-6.9 4L23.8 9 10 17Z"/>
+        <path fill="currentColor" d="m3 17 7 4v10L24 39l14-8v-5.2l-13.9 8V26L45 14v21L24 47 3 35Z"/>
+        <path fill="currentColor" d="m14 19 9.8-5.7 7 4-9.9 5.6v10L14 29Z"/></svg>
       <span>GLOBANZER</span>
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links"><span class="nav-toggle-bar"></span><span class="sr">Menú</span></button>
@@ -42,47 +44,56 @@
         <a href="#channel">Canal</a>
         <a href="#method">Método</a>
         <a href="#file">Empresa</a>
-        <a href="#inquire">Contacto</a>
       </nav>
-      <nav class="langs" aria-label="Idioma">
+      <nav class="langs" aria-label="Idioma"><svg class="ico " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M2.5 12h19"/></svg>
         <a href="/">EN</a>
         <a href="/es/" aria-current="page">ES</a>
       </nav>
+      <a class="contact-link" href="#inquire">Contacto<svg class="ico ne" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
     </div>
   </header>
 
+  <main>
   <section class="hero" id="top">
-    <div class="hero-veil"></div>
-    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="gallery" aria-hidden="true">
+      <img class="current" src="../assets/ship.webp" alt="" width="1600" height="900" fetchpriority="high">
+      <img src="../assets/air.webp" alt="" width="1600" height="900" fetchpriority="low">
+      <img src="../assets/road.webp" alt="" width="1600" height="900" fetchpriority="low">
+    </div>
     <div class="hero-inner">
       <p class="eyebrow">Orlando · Florida LLC · Comercializadora</p>
-      <h1>Donde aterriza la demanda,<br />ahí vendes.</h1>
+      <h1>Donde aterriza<br> la demanda, <em>ahí vendes.</em></h1>
       <p class="lede">
         Ábrenos una puerta autorizada. La sostenemos: tu línea, tu MAP, el comprador que ya te busca.
         La demanda no espera — si no aterriza en tu lista, se va al gris. Con GLOBANZER aterriza, y esa venta te cuenta a ti.
       </p>
       <div class="hero-actions">
-        <a class="btn" href="#doors">Ver adónde va</a>
-        <a class="btn-ghost" href="#inquire">Solicitar una conversación</a>
+        <a class="btn" href="#doors">Ver adónde va<svg class="ico arr" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+        <a class="btn-ghost" href="#inquire"><span>Solicitar una conversación</span><svg class="ico ne" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
       </div>
+    </div>
+    <div class="gallery-control" role="group" aria-label="Fotografías">
+      <div class="count" aria-live="polite" aria-atomic="true"><b>01</b><span class="track"><i></i></span><span>03</span></div>
+      <button type="button" aria-label="Imagen anterior" data-move="-1"><svg class="ico arr" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+      <button type="button" aria-label="Imagen siguiente" data-move="1"><svg class="ico arr" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
     </div>
   </section>
 
   <section class="ribbon">
-    <span>Florida LLC</span>
-    <span>Orlando, United States</span>
-    <span>Contact.us@globanzer.com</span>
+    <span><svg class="ico " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M2 21h20M5 21V4l10-2v19M15 9l5 1v11M8.5 7v.6m3-1v.6M8.5 11v.6m3-1v.6M8.5 15v.6m3-1v.6"/></svg>Florida LLC</span>
+    <span><svg class="ico " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.75"/></svg>Orlando, United States</span>
+    <span><svg class="ico " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Contact.us@globanzer.com</span>
   </section>
 
   <section class="stance" id="stance">
     <header class="section-head">
       <p class="eyebrow">Cómo sostenemos la línea</p>
-      <h2>Grandeza sin teatro.<br />Fidelidad sin ruido.</h2>
+      <h2>Grandeza sin teatro.<br> <em>Fidelidad sin ruido.</em></h2>
     </header>
     <div class="frames">
       <article class="frame">
-        <div class="frame-media" data-parallax>
-          <img class="frame-shot" src="../assets/globanzer-frame-door.webp" alt="Una puerta de vidrio contemporánea, luz cálida en el umbral" width="1200" height="900" loading="lazy" decoding="async" />
+        <div class="frame-media">
+          <img class="frame-shot" src="../assets/door.webp" alt="Puerta industrial abierta" width="1600" height="900" loading="lazy" decoding="async" />
         </div>
         <div class="frame-cap">
           <p class="num">01</p>
@@ -91,8 +102,8 @@
         </div>
       </article>
       <article class="frame">
-        <div class="frame-media" data-parallax>
-          <img class="frame-shot" src="../assets/globanzer-frame-paper.webp" alt="Un escritorio real, papel y pluma a la lámpara" width="1200" height="900" loading="lazy" decoding="async" />
+        <div class="frame-media">
+          <img class="frame-shot" src="../assets/paper.webp" alt="Documentos y pluma" width="1600" height="900" loading="lazy" decoding="async" />
         </div>
         <div class="frame-cap">
           <p class="num">02</p>
@@ -101,8 +112,8 @@
         </div>
       </article>
       <article class="frame">
-        <div class="frame-media" data-parallax>
-          <img class="frame-shot" src="../assets/globanzer-frame-line.webp" alt="Una línea retail mixta, en orden" width="1200" height="900" loading="lazy" decoding="async" />
+        <div class="frame-media">
+          <img class="frame-shot" src="../assets/line.webp" alt="Cabo de amarre tensado" width="1600" height="900" loading="lazy" decoding="async" />
         </div>
         <div class="frame-cap">
           <p class="num">03</p>
@@ -115,8 +126,8 @@
 
   <section class="chapter" id="partners">
     <figure class="chapter-bleed">
-      <div class="chapter-shot" data-parallax>
-        <img src="../assets/globanzer-chapter-demand.webp" alt="Un paquete en la puerta de una casa moderna" width="1920" height="1080" loading="lazy" decoding="async" />
+      <div class="chapter-shot">
+        <img class="brand-photo" src="../assets/packaging.webp" alt="Cajas de productos" width="1600" height="900" loading="lazy" decoding="async" />
       </div>
       <figcaption>
         <p class="eyebrow">Para dueños de marca</p>
@@ -131,63 +142,28 @@
   </section>
 
   <section class="diag" id="channel">
-    <div class="orbit" aria-hidden="true">
-      <div class="orbit-rail"></div>
-      <div class="orbit-ring">
-        <figure class="orbit-card" style="--i:0"><img src="../assets/globanzer-orbit-auto.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" /></figure>
-        <figure class="orbit-card" style="--i:1"><img src="../assets/globanzer-orbit-tools.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" /></figure>
-        <figure class="orbit-card" style="--i:2"><img src="../assets/globanzer-orbit-tech.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" /></figure>
-        <figure class="orbit-card" style="--i:3"><img src="../assets/globanzer-orbit-pets.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" /></figure>
-        <figure class="orbit-card" style="--i:4"><img src="../assets/globanzer-orbit-baby.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" /></figure>
-        <figure class="orbit-card" style="--i:5"><img src="../assets/globanzer-orbit-care.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" /></figure>
-        <figure class="orbit-card" style="--i:6"><img src="../assets/globanzer-orbit-beauty.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" /></figure>
-        <figure class="orbit-card" style="--i:7"><img src="../assets/globanzer-orbit-sports.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" /></figure>
-        <figure class="orbit-card" style="--i:8"><img src="../assets/globanzer-orbit-kitchen.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" /></figure>
-      </div>
-    </div>
     <header class="section-head">
       <p class="eyebrow">Lectura de canal</p>
-      <h2>Seis preguntas que hacemos<br />antes de escribirle a una marca.</h2>
+      <h2>Seis preguntas que hacemos<br> <em>antes de escribirle a una marca.</em></h2>
       <p class="lede">Contéstalas sobre tu propia línea. Nada se envía, se guarda ni lo vemos nosotros — la lectura se arma en tu navegador y desaparece al cerrar la página.</p>
     </header>
     <div class="diag-shell" data-diag aria-live="polite"></div>
   </section>
 
   <section class="film" aria-label="Adónde aterriza">
-    <div class="marquee">
-      <div class="marquee-track">
-        <img src="../assets/globanzer-orbit-auto.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" />
-        <img src="../assets/globanzer-orbit-tools.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" />
-        <img src="../assets/globanzer-orbit-tech.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" />
-        <img src="../assets/globanzer-orbit-pets.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" />
-        <img src="../assets/globanzer-orbit-baby.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" />
-        <img src="../assets/globanzer-orbit-care.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" />
-        <img src="../assets/globanzer-orbit-beauty.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" />
-        <img src="../assets/globanzer-orbit-sports.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" />
-        <img src="../assets/globanzer-orbit-kitchen.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" />
-        <img src="../assets/globanzer-orbit-auto.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" />
-        <img src="../assets/globanzer-orbit-tools.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" />
-        <img src="../assets/globanzer-orbit-tech.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" />
-        <img src="../assets/globanzer-orbit-pets.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" />
-        <img src="../assets/globanzer-orbit-baby.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" />
-        <img src="../assets/globanzer-orbit-care.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" />
-        <img src="../assets/globanzer-orbit-beauty.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" />
-        <img src="../assets/globanzer-orbit-sports.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" />
-        <img src="../assets/globanzer-orbit-kitchen.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" />
-      </div>
-    </div>
+    <div class="marquee"><img class="collection" src="../assets/products.webp" alt="Productos de distintas categorías" width="1600" height="900" loading="lazy" decoding="async" /></div>
   </section>
 
   <section class="steps" id="method">
     <header class="section-head">
       <p class="eyebrow">Antes de tocar la puerta</p>
-      <h2>Cómo leemos una marca —<br />y cuándo nos retiramos.</h2>
+      <h2>Cómo leemos una marca —<br> <em>y cuándo nos retiramos.</em></h2>
       <p class="lede">Cuatro pasos. Cualquiera de ellos puede cerrar la conversación antes de que empiece. Publicamos las salidas porque cualquiera puede decir que hace el trabajo; casi nadie dice cuándo dice que no.</p>
     </header>
     <div class="method-lay">
       <figure class="method-plate">
-        <div class="method-shot" data-parallax>
-          <img src="../assets/globanzer-frame-paper.webp" alt="Papel en un escritorio bajo la lámpara" width="1200" height="900" loading="lazy" decoding="async" />
+        <div class="method-shot">
+          <img class="study" src="../assets/paper.webp" alt="Papeles sobre una mesa" width="1600" height="900" loading="lazy" decoding="async" />
         </div>
       </figure>
       <div class="steps-shell" data-steps></div>
@@ -206,20 +182,17 @@
       <h3>Entran tus artículos. El cubo se llena para ti.</h3>
       <div class="convert-labs" aria-hidden="true"><span>Línea</span><span>Puerta</span><span>Tu cubo</span></div>
       <div class="convert-stage" aria-hidden="true">
-        <svg viewBox="0 0 720 240" xmlns="http://www.w3.org/2000/svg">
-          <line x1="28" y1="200" x2="692" y2="200" stroke="rgba(196,165,116,0.35)" />
-          <g class="convert-box">
-            <rect x="44" y="136" width="70" height="50" rx="2" fill="#8d6e48" />
-            <rect x="44" y="136" width="70" height="9" fill="#c4a574" />
+        <svg viewBox="0 0 720 212" fill="none" stroke-width="3" stroke-linejoin="round" stroke="currentColor">
+          <path d="M108 108h500" opacity=".34" stroke-dasharray="7 10"/>
+          <g class="parcel">
+            <path d="m72 86 48-26 48 26v50l-48 26-48-26Z" fill="#ff652e" stroke="#ff652e"/>
+            <path d="m71 85 49 26 48-26m-48 26v52m-24-90 48 25"/>
           </g>
-          <g class="convert-portal">
-            <rect x="272" y="82" width="9" height="118" fill="#c4a574" />
-            <rect x="344" y="82" width="9" height="118" fill="#c4a574" />
-            <rect x="272" y="74" width="81" height="9" fill="#c4a574" />
-          </g>
-          <g class="convert-cube">
-            <rect x="508" y="78" width="116" height="122" fill="#0c0e12" stroke="#c4a574" stroke-width="1.4" />
-            <rect class="convert-fill" x="516" y="86" width="100" height="106" fill="#c4a574" />
+          <g class="portal"><path d="M305 164V51h110v113h-13V65h-84v99Z" fill="#faf7ef"/>
+            <path stroke="#ff652e" d="M337 110h46m-15-15 15 15-15 15"/></g>
+          <g class="cube"><path d="m536 76 64-35 64 35v67l-64 35-64-35Z" fill="#102e3a"/>
+            <path class="fill" fill="#ff652e" stroke="none" d="m540 83 60 32 60-32v58l-60 33-60-33Z"/>
+            <path d="m536 76 64 35 64-35m-64 35v67"/>
           </g>
         </svg>
         <p class="convert-mark">Ventas al tope</p>
@@ -227,19 +200,22 @@
     </aside>
   </section>
 
+  <div class="panorama">
   <figure class="band">
-    <div class="band-shot" data-parallax>
-      <img src="../assets/globanzer-marquee-land.webp" alt="La demanda aterrizando en la encimera" width="1200" height="900" loading="lazy" decoding="async" />
+    <div class="band-shot">
+      <img class="dusk" src="../assets/port.webp" alt="Grúas portuarias al anochecer" width="1600" height="900" loading="lazy" decoding="async" />
     </div>
   </figure>
 
   <section class="campus">
-    <div class="campus-veil"></div>
+
     <blockquote>
       <p>“El nombre de una comercializadora es una promesa en público: una identidad, un expediente fiscal, una forma de comprar.”</p>
       <cite>GLOBANZER LLC</cite>
     </blockquote>
   </section>
+
+  </div>
 
   <section class="file" id="file">
     <header class="section-head">
@@ -268,15 +244,19 @@
         <label>Teléfono <input type="tel" name="phone" autocomplete="tel" /></label>
         <label>Mensaje <textarea name="message" rows="4"></textarea></label>
         <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" />
-        <button class="btn" type="submit">Enviar</button>
-        <p id="inquire-status" hidden></p>
+        <button class="btn" type="submit">Enviar<svg class="ico arr" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+        <p id="inquire-status" role="status" aria-live="polite" hidden></p>
       </form>
     </div>
   </section>
 
+  </main>
   <footer>
     <div>
-      <strong>GLOBANZER LLC</strong>
+      <strong><svg class="mark" viewBox="0 0 48 48" aria-hidden="true" fill="none">
+        <path fill="#ff602d" d="M3 13 23.8 1l20.6 11.8-6.9 4L23.8 9 10 17Z"/>
+        <path fill="currentColor" d="m3 17 7 4v10L24 39l14-8v-5.2l-13.9 8V26L45 14v21L24 47 3 35Z"/>
+        <path fill="currentColor" d="m14 19 9.8-5.7 7 4-9.9 5.6v10L14 29Z"/></svg>GLOBANZER LLC</strong>
       <p>Comercializadora. Estados Unidos.</p>
     </div>
     <nav class="foot-links" aria-label="Pie">
@@ -289,7 +269,6 @@
   <script src="../assets/inquire.js"></script>
   <script src="../assets/channel.js"></script>
   <script src="../assets/method.js"></script>
-  <script src="../assets/motion.js"></script>
   <script src="../assets/enhance.js"></script>
 </body>
 </html>
