@@ -72,7 +72,7 @@ h1 em,h2 em{font:italic 400 1.08em/.81 Instrument,Georgia,serif;letter-spacing:-
 .hero{color:#fff;background:var(--deep);isolation:isolate;position:relative;display:grid;align-items:center;
   min-height:clamp(655px,86svh,1040px);padding:calc(var(--bar) + clamp(62px,6vh,114px)) var(--edge) clamp(66px,7.7vh,140px)}
 .gallery,.gallery img,.gallery:after{position:absolute;inset:0;width:100%;height:100%}
-.gallery{z-index:-1;overflow:hidden}
+.gallery{z-index:-2;overflow:hidden}
 .gallery img{opacity:0;object-position:57% 48%;transition:opacity .8s,transform 1.2s ease;transform:scale(1.025)}
 .gallery img.current{opacity:1;transform:scale(1)}
 .gallery:after{content:"";background:linear-gradient(90deg,#00172091,rgba(2,21,30,.42) 45%,transparent 67%),linear-gradient(180deg,#021a249e,transparent 24%,transparent 71%,#031a24a3 92%,#031a2499)}
@@ -91,7 +91,7 @@ h1 em{font-size:1.14em;letter-spacing:-.035em;margin-inline-start:.04em}
 .track{display:block;background:#fff6;height:2px;width:88px}
 .track i{display:block;width:33.3333%;height:2px;background:var(--signal);transition:transform .48s}
 .gallery-control button{color:white;border:1px solid #ffffffa6;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;transition:.2s}
-.gallery-control button:first-of-type{transform:rotate(180deg)}
+.gallery-control [data-move="-1"]{transform:rotate(180deg)}
 .gallery-control button:hover{background:var(--paper);color:var(--ink)}
 .gallery-control .arr{width:21px;height:21px}
 .ribbon{min-height:86px;padding:22px var(--edge);justify-content:space-between;border-bottom:1px solid var(--line);gap:16px}
@@ -457,6 +457,53 @@ footer strong+p{margin-top:12px}
   .hero .eyebrow{font-size:9px}
   .hero-actions .btn,.btn-ghost{font-size:14px}
 }
+/* Monolito · entrada de marca sin bloquear la portada */
+.hero::before,.monolith{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .72s ease}
+.hero::before{content:"";z-index:-1;background:linear-gradient(110deg,#102139,#091820 62%,#101a20)}
+.monolith{overflow:hidden;z-index:-1}
+.monolith video{
+  position:absolute;top:53%;left:min(77%,calc(50% + 456px));height:auto;width:min(66vw,1170px,130svh);
+  transform:translate(-50%,-50%);
+  mask-image:radial-gradient(ellipse closest-side,#000 56%,transparent 100%);
+  -webkit-mask-image:radial-gradient(ellipse closest-side,#000 56%,transparent 100%)
+}
+.filming::before,.filming .monolith{opacity:1;transition-duration:.32s}
+.film-tools:not([hidden]){display:flex;align-items:center;gap:inherit}
+.film-tools::before{content:"";width:1px;height:23px;background:#ffffff54;margin:0 8px}
+.film-tools .film-toggle{background:#ffffff16}
+.film-tools .ico{width:20px;height:20px}
+.film-tools :is(.pause-icon,.sound-icon),.film-tools.playing .play-icon,.film-tools.audible .mute-icon{display:none}
+.film-tools.playing .pause-icon,.film-tools.audible .sound-icon{display:block}
+@media(min-width:741px){
+  .monolith{mask-image:linear-gradient(90deg,transparent 45%,#000 64%);-webkit-mask-image:linear-gradient(90deg,transparent 45%,#000 64%)}
+}
+@media(min-width:741px) and (max-width:1000px){
+  .monolith{mask-image:linear-gradient(90deg,transparent 52%,#000 68%);-webkit-mask-image:linear-gradient(90deg,transparent 52%,#000 68%)}
+  .monolith video{width:58vw;left:80%}
+}
+@media(max-width:740px){
+  .hero{grid-template-rows:minmax(180px,1fr) auto;padding-top:var(--bar)}
+  .hero .hero-inner{grid-row:2}
+  .hero::before{background:linear-gradient(#101a20,#091820 42%,#102139)}
+  .monolith{position:relative;grid-row:1;align-self:stretch;margin:0 calc(-1 * var(--edge))}
+  .monolith video{left:50%;top:50%;width:auto;height:100%;max-height:78vw}
+  .gallery-control{right:var(--edge)}
+  .film-tools{margin-left:auto}
+  .film-tools::before{display:none}
+  .count{margin-right:4px;gap:8px}
+  .track{width:clamp(36px,calc(88vw - 272px),88px)}
+}
+@media(max-width:740px) and (max-height:745px), (max-width:372px){
+  .gallery-control{position:static;grid-row:3;margin-top:24px}
+  .hero{grid-template-rows:minmax(180px,1fr) auto auto;padding-bottom:28px}
+  .hero .film-tools{position:absolute;right:var(--edge);top:calc(var(--bar) + 12px);flex-direction:column;gap:6px}
+  .film-tools button{background:#08182eb3}
+}
+@media(max-width:370px){
+  .gallery-control{gap:6px}
+  .count{gap:5px;margin-right:1px}
+}
+
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*:before,*:after{animation:none!important;transition:none!important}

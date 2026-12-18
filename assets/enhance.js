@@ -58,8 +58,76 @@
   const slides = [...gallery.querySelectorAll(".gallery img")];
   const number = gallery.querySelector(".count b");
   const progress = gallery.querySelector(".track i");
+  // The photos stay available if autoplay is off or playback fails.
+  const film = gallery.querySelector(".monolith video");
+  const tools = gallery.querySelector(".film-tools");
+  const play = tools.querySelector(".film-toggle");
+  const audio = tools.querySelector(".film-audio");
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  let request = 0;
+  function label(button, value) {
+    button.setAttribute("aria-label", value);
+    button.title = value;
+  }
+  function updateFilm() {
+    const active = !film.paused && !film.ended;
+    tools.classList.toggle("playing", active);
+    tools.classList.toggle("audible", !film.muted);
+    label(play, active ? play.dataset.filmPause : play.dataset.filmPlay);
+    label(audio, film.muted ? audio.dataset.on : audio.dataset.off);
+  }
+  function dismissFilm() {
+    request++;
+    gallery.classList.remove("filming");
+    film.pause();
+    film.muted = true;
+    updateFilm();
+  }
+  async function startFilm() {
+    const id = ++request;
+    if (film.currentTime && !gallery.classList.contains("filming")) film.currentTime = 0;
+    try {
+      await film.play();
+      if (id === request && !film.paused) gallery.classList.add("filming");
+    } catch {
+      if (id === request) dismissFilm();
+    }
+  }
+  play.addEventListener("click", () => {
+    if (film.paused) startFilm();
+    else film.pause();
+  });
+  audio.addEventListener("click", () => {
+    film.muted = !film.muted;
+    if (!film.muted && film.paused) startFilm();
+  });
+  for (const event of ["play", "pause", "volumechange"]) film.addEventListener(event, updateFilm);
+  film.addEventListener("ended", dismissFilm);
+  film.addEventListener("error", () => {
+    dismissFilm();
+    tools.hidden = true;
+  });
+  motion.addEventListener("change", () => {
+    if (motion.matches) dismissFilm();
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) film.pause();
+  });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) dismissFilm();
+    }).observe(gallery);
+  }
+  if (film.canPlayType("video/mp4")) {
+    tools.hidden = false;
+    updateFilm();
+    if (!motion.matches && !navigator.connection?.saveData && !document.hidden &&
+        (!location.hash || location.hash === "#top") && scrollY < 50) startFilm();
+  }
+
   let selected = 0;
   function move(step) {
+    dismissFilm();
     selected = (selected + step + slides.length) % slides.length;
     slides.forEach((slide,i) => slide.classList.toggle("current", i === selected));
     number.textContent = String(selected + 1).padStart(2,"0");

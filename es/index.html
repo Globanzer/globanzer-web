@@ -29,7 +29,7 @@
   <link rel="icon" type="image/svg+xml" sizes="any" href="../assets/favicon-monolito.svg" />
   <link rel="apple-touch-icon" href="../assets/monolito-movil.png" />
   <link rel="preload" as="image" href="../assets/retail.webp" fetchpriority="high" />
-  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../styles.css?v=monolito-1" />
   <script>document.documentElement.classList.add("js");</script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Organization","logo":"https://globanzer.com/assets/globanzer-logo.png","name":"GLOBANZER LLC","url":"https://globanzer.com","email":"Contact.us@globanzer.com","telephone":"+1-407-427-5870","address":{"@type":"PostalAddress","streetAddress":"111 N Orange Ave, Suite 800","addressLocality":"Orlando","addressRegion":"FL","postalCode":"32801","addressCountry":"US"}}
@@ -66,6 +66,12 @@
       <img src="../assets/orders.webp" alt="" width="1600" height="900" fetchpriority="low">
       <img src="../assets/road.webp" alt="" width="1600" height="900" fetchpriority="low">
     </div>
+    <div class="monolith" aria-hidden="true">
+      <video muted playsinline preload="none" width="1280" height="720">
+        <source media="(max-width: 1000px)" src="../assets/monolito-movil.mp4" type="video/mp4">
+        <source src="../assets/monolito.mp4" type="video/mp4">
+      </video>
+    </div>
     <div class="hero-inner">
       <p class="eyebrow">Orlando · Florida LLC · Comercializadora</p>
       <h1>Donde aterriza<br> la demanda, <em>ahí vendes.</em></h1>
@@ -78,10 +84,20 @@
         <a class="btn-ghost" href="#inquire"><span>Solicitar una conversación</span><svg class="ico ne" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
       </div>
     </div>
-    <div class="gallery-control" role="group" aria-label="Fotografías">
+    <div class="gallery-control" role="group" aria-label="Galería">
       <div class="count" aria-live="polite" aria-atomic="true"><b>01</b><span class="track"><i></i></span><span>03</span></div>
       <button type="button" aria-label="Imagen anterior" data-move="-1"><svg class="ico arr" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
       <button type="button" aria-label="Imagen siguiente" data-move="1"><svg class="ico arr" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+      <div class="film-tools" role="group" aria-label="Animación del logo de Globanzer" hidden>
+        <button class="film-toggle" type="button" data-film-play="Reproducir animación del logo" data-film-pause="Pausar animación del logo">
+          <svg class="ico play-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M7 4.5 19 12 7 19.5Z"/></svg>
+          <svg class="ico pause-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M8 5v14M16 5v14"/></svg>
+        </button>
+        <button class="film-audio" type="button" data-on="Activar sonido del logo" data-off="Silenciar animación">
+          <svg class="ico mute-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5ZM16 9l6 6m0-6-6 6"/></svg>
+          <svg class="ico sound-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5ZM15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14"/></svg>
+        </button>
+      </div>
     </div>
   </section>
 
@@ -295,7 +311,7 @@
   <script src="../assets/inquire.js"></script>
   <script src="../assets/channel.js"></script>
   <script src="../assets/method.js"></script>
-  <script src="../assets/enhance.js"></script>
+  <script src="../assets/enhance.js?v=monolito-1"></script>
   <script src="../assets/demand.js"></script>
 </body>
 </html>
