@@ -1,4 +1,4 @@
-// Navegación, galería y progreso. El diagnóstico permanece en la sesión local.
+// Navegación, portada y progreso. El diagnóstico permanece en la sesión local.
 (() => {
   "use strict";
   const nav = document.querySelector(".nav");
@@ -54,75 +54,60 @@
   addEventListener("resize", schedule);
   sync();
 
-  const gallery = document.querySelector(".hero");
-  const slides = [...gallery.querySelectorAll(".gallery img")];
-  const number = gallery.querySelector(".count b");
-  const progress = gallery.querySelector(".track i");
-  // The photos stay available if autoplay is off or playback fails.
-  const film = gallery.querySelector(".monolith video");
-  const tools = gallery.querySelector(".film-tools");
-  const play = tools.querySelector(".film-toggle");
-  const audio = tools.querySelector(".film-audio");
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
-  let request = 0;
-  function label(button, value) {
-    button.setAttribute("aria-label", value);
-    button.title = value;
+  const hero = document.querySelector(".hero");
+  const walk = hero.querySelector(".walk video");
+  const switchWalk = hero.querySelector(".walk-toggle");
+  const auto = !navigator.connection?.saveData;
+  let wanted = auto && !motion.matches;
+  let visible = false;
+
+  function updateWalk() {
+    const playing = !walk.paused;
+    const label = playing ? switchWalk.dataset.pauseWalk : switchWalk.dataset.playWalk;
+    switchWalk.classList.toggle("running", playing);
+    switchWalk.setAttribute("aria-label", label);
+    switchWalk.title = label;
   }
-  function updateFilm() {
-    const active = !film.paused && !film.ended;
-    tools.classList.toggle("playing", active);
-    tools.classList.toggle("audible", !film.muted);
-    label(play, active ? play.dataset.filmPause : play.dataset.filmPlay);
-    label(audio, film.muted ? audio.dataset.on : audio.dataset.off);
+  function syncWalk() {
+    if (visible && wanted && !document.hidden) {
+      walk.play().catch(error => {
+        if (error.name !== "AbortError") wanted = false;
+        updateWalk();
+      });
+    } else walk.pause();
   }
-  function dismissFilm() {
-    request++;
-    gallery.classList.remove("filming");
-    film.pause();
-    film.muted = true;
-    updateFilm();
-  }
-  async function startFilm() {
-    const id = ++request;
-    if (film.currentTime && !gallery.classList.contains("filming")) film.currentTime = 0;
-    try {
-      await film.play();
-      if (id === request && !film.paused) gallery.classList.add("filming");
-    } catch {
-      if (id === request) dismissFilm();
-    }
-  }
-  play.addEventListener("click", () => {
-    if (film.paused) startFilm();
-    else film.pause();
+  switchWalk.addEventListener("click", () => {
+    wanted = walk.paused;
+    syncWalk();
   });
-  audio.addEventListener("click", () => {
-    film.muted = !film.muted;
-    if (!film.muted && film.paused) startFilm();
+  walk.addEventListener("playing", () => {
+    walk.classList.add("ready");
+    updateWalk();
   });
-  for (const event of ["play", "pause", "volumechange"]) film.addEventListener(event, updateFilm);
-  film.addEventListener("ended", dismissFilm);
-  film.addEventListener("error", () => {
-    dismissFilm();
-    tools.hidden = true;
+  walk.addEventListener("pause", updateWalk);
+  walk.addEventListener("error", () => {
+    walk.classList.remove("ready");
+    switchWalk.hidden = true;
+    wanted = false;
   });
   motion.addEventListener("change", () => {
-    if (motion.matches) dismissFilm();
+    wanted = auto && !motion.matches;
+    syncWalk();
   });
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) film.pause();
-  });
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) dismissFilm();
-    }).observe(gallery);
-  }
-  if (film.canPlayType("video/mp4")) {
-    tools.hidden = false;
-    updateFilm();
-    if (!motion.matches && !navigator.connection?.saveData && !document.hidden &&
-        (!location.hash || location.hash === "#top") && scrollY < 50) startFilm();
+  document.addEventListener("visibilitychange", syncWalk);
+  if (walk.canPlayType("video/mp4")) {
+    switchWalk.hidden = false;
+    updateWalk();
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        syncWalk();
+      }).observe(hero);
+    } else {
+      visible = true;
+      syncWalk();
+    }
   }
 
   // A separate silent cut animates only the symbol, also when the header is sticky.
@@ -150,38 +135,7 @@
   brand.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") animateMark(); });
   brand.addEventListener("focus", animateMark);
   brand.addEventListener("click", animateMark);
-  film.addEventListener("pause", stopMark);
-  film.addEventListener("play", animateMark);
   animateMark();
-
-  let selected = 0;
-  function move(step) {
-    dismissFilm();
-    selected = (selected + step + slides.length) % slides.length;
-    slides.forEach((slide,i) => slide.classList.toggle("current", i === selected));
-    number.textContent = String(selected + 1).padStart(2,"0");
-    progress.style.transform = "translateX(" + selected * 100 + "%)";
-  }
-  gallery.querySelectorAll("[data-move]").forEach(button => {
-    button.addEventListener("click", () => move(Number(button.dataset.move)));
-  });
-  gallery.addEventListener("keydown", e => {
-    if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
-      e.preventDefault();
-      move(e.key === "ArrowLeft" ? -1 : 1);
-    }
-  });
-  let origin;
-  gallery.addEventListener("touchstart", e => {
-    origin = e.touches.length === 1 ? e.touches[0] : null;
-  }, {passive:true});
-  gallery.addEventListener("touchend", e => {
-    if (!origin) return;
-    const dx = e.changedTouches[0].clientX - origin.clientX;
-    const dy = e.changedTouches[0].clientY - origin.clientY;
-    if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 2) move(dx > 0 ? -1 : 1);
-    origin = null;
-  }, {passive:true});
 
   const form = document.getElementById("inquire-form");
   const send = form.querySelector("button[type=submit]");
