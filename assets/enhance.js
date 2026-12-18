@@ -110,23 +110,54 @@
     }
   }
 
-  // A separate silent cut animates only the symbol, also when the header is sticky.
+  // El video marca el tiempo de las doce letras y del paso al símbolo fijo.
   const brand = nav.querySelector(".brand");
   const mark = brand.querySelector("video");
-  const stopMark = () => {
+  const letters = [...brand.querySelectorAll(".brand-letters path")];
+  let markFrame = 0;
+  let reveal = 0;
+  const levels = [];
+
+  function stopMark() {
+    cancelAnimationFrame(markFrame);
+    brand.classList.add("initialized");
     brand.classList.remove("moving");
     mark.pause();
-  };
+  }
+  function renderMark() {
+    if (mark.paused || mark.ended) return stopMark();
+    const t = mark.currentTime;
+    const remaining = Math.max(0, mark.duration - t);
+    const target = letters.length * t / mark.duration;
+    // Tras un salto de fotogramas, recupera el ritmo sin mostrar varias letras de golpe.
+    const step = Math.max(1 / 6, (letters.length - reveal) / Math.max(1, remaining * 24));
+    reveal = Math.min(target, reveal + step);
+    letters.forEach((letter, i) => {
+      const phase = Math.max(0, Math.min(1, reveal - i));
+      const amount = phase * phase * (3 - 2 * phase);
+      if (levels[i] === amount) return;
+      levels[i] = amount;
+      letter.style.setProperty("--reveal", amount);
+    });
+    // La última letra y la transición al SVG se completan en el mismo fotograma.
+    const finish = 1 - Math.min(1, remaining / .45);
+    if (finish) brand.style.setProperty("--finish", finish);
+    mark.classList.toggle("closing", t >= 2.85);
+    markFrame = requestAnimationFrame(renderMark);
+  }
   function animateMark() {
-    if (motion.matches || navigator.connection?.saveData || document.hidden || !mark.paused) return;
+    if (motion.matches || navigator.connection?.saveData || document.hidden || mark.error) return stopMark();
+    if (!mark.paused) return;
+    reveal = 0;
+    brand.style.setProperty("--finish", 0);
     mark.classList.remove("closing");
     if (mark.currentTime) mark.currentTime = 0;
-    mark.play().catch(stopMark);
+    mark.play().catch(error => { if (error.name !== "AbortError") stopMark(); });
   }
-  mark.addEventListener("playing", () => brand.classList.add("moving"));
-  mark.addEventListener("timeupdate", () => {
-    if (mark.currentTime >= 2.85) mark.classList.add("closing");
-    if (mark.currentTime >= 3.55) brand.classList.remove("moving");
+  mark.addEventListener("playing", () => {
+    cancelAnimationFrame(markFrame);
+    brand.classList.add("initialized", "moving");
+    renderMark();
   });
   mark.addEventListener("ended", stopMark);
   mark.addEventListener("error", stopMark);
@@ -135,7 +166,10 @@
   brand.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") animateMark(); });
   brand.addEventListener("focus", animateMark);
   brand.addEventListener("click", animateMark);
-  animateMark();
+  // Deja que la página pinte primero para evitar saltos al arrancar los dos videos.
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    if (!brand.classList.contains("initialized")) animateMark();
+  }));
 
   const form = document.getElementById("inquire-form");
   const send = form.querySelector("button[type=submit]");
