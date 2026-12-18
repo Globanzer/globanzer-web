@@ -125,6 +125,35 @@
         (!location.hash || location.hash === "#top") && scrollY < 50) startFilm();
   }
 
+  // A separate silent cut animates only the symbol, also when the header is sticky.
+  const brand = nav.querySelector(".brand");
+  const mark = brand.querySelector("video");
+  const stopMark = () => {
+    brand.classList.remove("moving");
+    mark.pause();
+  };
+  function animateMark() {
+    if (motion.matches || navigator.connection?.saveData || document.hidden || !mark.paused) return;
+    mark.classList.remove("closing");
+    if (mark.currentTime) mark.currentTime = 0;
+    mark.play().catch(stopMark);
+  }
+  mark.addEventListener("playing", () => brand.classList.add("moving"));
+  mark.addEventListener("timeupdate", () => {
+    if (mark.currentTime >= 2.85) mark.classList.add("closing");
+    if (mark.currentTime >= 3.55) brand.classList.remove("moving");
+  });
+  mark.addEventListener("ended", stopMark);
+  mark.addEventListener("error", stopMark);
+  motion.addEventListener("change", () => { if (motion.matches) stopMark(); });
+  document.addEventListener("visibilitychange", () => { if (document.hidden) stopMark(); });
+  brand.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") animateMark(); });
+  brand.addEventListener("focus", animateMark);
+  brand.addEventListener("click", animateMark);
+  film.addEventListener("pause", stopMark);
+  film.addEventListener("play", animateMark);
+  animateMark();
+
   let selected = 0;
   function move(step) {
     dismissFilm();
